@@ -1,0 +1,76 @@
+{
+  "id": "001",
+  "title": "大熊猫",
+  "title_en": "Big Panda",
+  "blurb": "Your very first Chinese story: 8 words, all shown in pictures. A panda can't eat the big bamboo… yet.",
+  "level": "Absolute beginner (8 words, no prior Chinese)",
+  "lang": "zh-CN",
+  "targets": [
+    {"word": "这", "pinyin": "zhè", "en": "this"},
+    {"word": "是", "pinyin": "shì", "en": "is"},
+    {"word": "熊猫", "pinyin": "xióngmāo", "en": "panda"},
+    {"word": "竹子", "pinyin": "zhúzi", "en": "bamboo"},
+    {"word": "吃", "pinyin": "chī", "en": "to eat"},
+    {"word": "大", "pinyin": "dà", "en": "big"},
+    {"word": "小", "pinyin": "xiǎo", "en": "small"},
+    {"word": "不", "pinyin": "bù", "en": "no / not"}
+  ],
+  "patterns": [
+    {"pattern": "这是 …", "examples": ["这是熊猫。", "这是竹子。"], "en": "This is …"},
+    {"pattern": "大/小 + noun", "examples": ["大竹子", "小竹子", "大熊猫"], "en": "big / small … (adjective goes first, like English)"}
+  ],
+  "speakers": {
+    "narrator": {"name": "Narrator", "instruct": "A warm, friendly female storyteller reading a picture book to a small child in standard Mandarin, speaking very slowly and very clearly, with a short pause after every phrase, gentle and playful, studio clarity."}
+  },
+  "pinyin_phrases": {"竹子": "zhú zi"},
+  "pages": [
+    {"anim": "zoomin", "lines": [
+      {"s": "narrator", "zh": "这是熊猫。", "en": "This is a panda."},
+      {"s": "narrator", "zh": "熊猫。", "en": "Panda."}
+    ]},
+    {"anim": "zoomin", "lines": [
+      {"s": "narrator", "zh": "这是竹子。", "en": "This is bamboo."},
+      {"s": "narrator", "zh": "竹子。", "en": "Bamboo."}
+    ]},
+    {"anim": "bounce", "lines": [
+      {"s": "narrator", "zh": "熊猫吃竹子。", "en": "The panda eats bamboo."},
+      {"s": "narrator", "zh": "吃，吃，吃。", "en": "Eat, eat, eat."}
+    ]},
+    {"anim": "panright", "lines": [
+      {"s": "narrator", "zh": "这是大竹子。", "en": "This is big bamboo."},
+      {"s": "narrator", "zh": "大竹子。大，大！", "en": "Big bamboo. Big, big!"}
+    ]},
+    {"anim": "shake", "lines": [
+      {"s": "narrator", "zh": "熊猫吃大竹子？", "en": "Does the panda eat the big bamboo?"},
+      {"s": "narrator", "zh": "不，不，不。", "en": "No, no, no."},
+      {"s": "narrator", "zh": "熊猫不吃大竹子。", "en": "The panda doesn't eat the big bamboo."}
+    ]},
+    {"anim": "zoomin", "lines": [
+      {"s": "narrator", "zh": "这是小竹子。", "en": "This is small bamboo."},
+      {"s": "narrator", "zh": "小竹子。小，小，小。", "en": "Small bamboo. Small, small, small."}
+    ]},
+    {"anim": "bounce", "lines": [
+      {"s": "narrator", "zh": "熊猫吃小竹子。", "en": "The panda eats the small bamboo."},
+      {"s": "narrator", "zh": "吃，吃，吃。", "en": "Eat, eat, eat."}
+    ]},
+    {"anim": "breathe", "lines": [
+      {"s": "narrator", "zh": "这是小竹子，这是小竹子。", "en": "This is small bamboo, this is small bamboo."},
+      {"s": "narrator", "zh": "熊猫吃，吃，吃。", "en": "The panda eats, eats, eats."}
+    ]},
+    {"anim": "rumble", "lines": [
+      {"s": "narrator", "zh": "熊猫……大，大，大！", "en": "The panda… big, bigger, BIGGER!"}
+    ]},
+    {"anim": "zoomin", "lines": [
+      {"s": "narrator", "zh": "熊猫不小。", "en": "The panda isn't small."},
+      {"s": "narrator", "zh": "这是大熊猫！", "en": "This is a BIG panda! (大熊猫 is also the Chinese name for the giant panda.)"}
+    ]},
+    {"anim": "bounce", "lines": [
+      {"s": "narrator", "zh": "大熊猫吃大竹子。", "en": "The big panda eats the big bamboo."},
+      {"s": "narrator", "zh": "吃，吃，吃！", "en": "Eat, eat, eat!"}
+    ]}
+  ],
+  "questions": [
+    {"zh": "熊猫吃什么？", "en": "What does the panda eat? (什么 = what)"},
+    {"zh": "熊猫吃大竹子吗？", "en": "At first, does the panda eat the big bamboo? (吗 = yes/no question)"}
+  ]
+}

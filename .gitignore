@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+*.bak
+# regenerable video intermediates (rebuilt by tools/make_video.py)
+stories/*/video/clip*.mp4
+stories/*/video/page*.wav
