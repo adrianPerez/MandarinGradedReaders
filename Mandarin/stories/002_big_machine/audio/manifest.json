@@ -1,0 +1,272 @@
+[
+ {
+  "page": 1,
+  "line": 1,
+  "speaker": "narrator",
+  "zh": "这是熊猫。",
+  "en": "This is a panda.",
+  "wav": "stories\\002_big_machine\\audio\\p1_l1.wav",
+  "clone": false
+ },
+ {
+  "page": 1,
+  "line": 2,
+  "speaker": "narrator",
+  "zh": "熊猫有竹子。",
+  "en": "The panda has bamboo.",
+  "wav": "stories\\002_big_machine\\audio\\p1_l2.wav",
+  "clone": true
+ },
+ {
+  "page": 2,
+  "line": 1,
+  "speaker": "narrator",
+  "zh": "熊猫有大竹子。",
+  "en": "The panda has big bamboo.",
+  "wav": "stories\\002_big_machine\\audio\\p2_l1.wav",
+  "clone": true
+ },
+ {
+  "page": 2,
+  "line": 2,
+  "speaker": "narrator",
+  "zh": "有大竹子，有大竹子，有大竹子。",
+  "en": "Has big bamboo, big bamboo, big bamboo.",
+  "wav": "stories\\002_big_machine\\audio\\p2_l2.wav",
+  "clone": true
+ },
+ {
+  "page": 3,
+  "line": 1,
+  "speaker": "narrator",
+  "zh": "小竹子？",
+  "en": "Small bamboo?",
+  "wav": "stories\\002_big_machine\\audio\\p3_l1.wav",
+  "clone": true
+ },
+ {
+  "page": 3,
+  "line": 2,
+  "speaker": "narrator",
+  "zh": "不，不。熊猫有大竹子。",
+  "en": "No, no. The panda has big bamboo.",
+  "wav": "stories\\002_big_machine\\audio\\p3_l2.wav",
+  "clone": true
+ },
+ {
+  "page": 4,
+  "line": 1,
+  "speaker": "narrator",
+  "zh": "熊猫吃大竹子？不，不，不。",
+  "en": "Does the panda eat the big bamboo? No, no, no.",
+  "wav": "stories\\002_big_machine\\audio\\p4_l1.wav",
+  "clone": true
+ },
+ {
+  "page": 4,
+  "line": 2,
+  "speaker": "narrator",
+  "zh": "竹子大，熊猫小。",
+  "en": "The bamboo is big, the panda is small.",
+  "wav": "stories\\002_big_machine\\audio\\p4_l2.wav",
+  "clone": true
+ },
+ {
+  "page": 5,
+  "line": 1,
+  "speaker": "narrator",
+  "zh": "这是机器。",
+  "en": "This is a machine.",
+  "wav": "stories\\002_big_machine\\audio\\p5_l1.wav",
+  "clone": true
+ },
+ {
+  "page": 5,
+  "line": 2,
+  "speaker": "narrator",
+  "zh": "机器。机器！",
+  "en": "Machine. Machine!",
+  "wav": "stories\\002_big_machine\\audio\\p5_l2.wav",
+  "clone": true
+ },
+ {
+  "page": 6,
+  "line": 1,
+  "speaker": "narrator",
+  "zh": "这是大机器。",
+  "en": "This is a big machine.",
+  "wav": "stories\\002_big_machine\\audio\\p6_l1.wav",
+  "clone": true
+ },
+ {
+  "page": 6,
+  "line": 2,
+  "speaker": "narrator",
+  "zh": "熊猫有机器！",
+  "en": "The panda has a machine!",
+  "wav": "stories\\002_big_machine\\audio\\p6_l2.wav",
+  "clone": true
+ },
+ {
+  "page": 7,
+  "line": 1,
+  "speaker": "narrator",
+  "zh": "机器吃大竹子。",
+  "en": "The machine eats the big bamboo.",
+  "wav": "stories\\002_big_machine\\audio\\p7_l1.wav",
+  "clone": true
+ },
+ {
+  "page": 7,
+  "line": 2,
+  "speaker": "narrator",
+  "zh": "吃，吃，吃！",
+  "en": "Eat, eat, eat!",
+  "wav": "stories\\002_big_machine\\audio\\p7_l2.wav",
+  "clone": true
+ },
+ {
+  "page": 8,
+  "line": 1,
+  "speaker": "narrator",
+  "zh": "大竹子……机器……小竹子！",
+  "en": "Big bamboo… machine… small bamboo!",
+  "wav": "stories\\002_big_machine\\audio\\p8_l1.wav",
+  "clone": true
+ },
+ {
+  "page": 8,
+  "line": 2,
+  "speaker": "narrator",
+  "zh": "这是小竹子！",
+  "en": "This is small bamboo!",
+  "wav": "stories\\002_big_machine\\audio\\p8_l2.wav",
+  "clone": true
+ },
+ {
+  "page": 9,
+  "line": 1,
+  "speaker": "narrator",
+  "zh": "熊猫吃小竹子。",
+  "en": "The panda eats the small bamboo.",
+  "wav": "stories\\002_big_machine\\audio\\p9_l1.wav",
+  "clone": true
+ },
+ {
+  "page": 9,
+  "line": 2,
+  "speaker": "narrator",
+  "zh": "好！好！",
+  "en": "Good! Good!",
+  "wav": "stories\\002_big_machine\\audio\\p9_l2.wav",
+  "clone": true
+ },
+ {
+  "page": 10,
+  "line": 1,
+  "speaker": "narrator",
+  "zh": "好吃！小竹子好吃！",
+  "en": "Tasty! Small bamboo is tasty! (好吃 = good to eat)",
+  "wav": "stories\\002_big_machine\\audio\\p10_l1.wav",
+  "clone": true
+ },
+ {
+  "page": 11,
+  "line": 1,
+  "speaker": "narrator",
+  "zh": "这是好机器！",
+  "en": "This is a good machine!",
+  "wav": "stories\\002_big_machine\\audio\\p11_l1.wav",
+  "clone": true
+ },
+ {
+  "page": 11,
+  "line": 2,
+  "speaker": "narrator",
+  "zh": "熊猫有好机器。",
+  "en": "The panda has a good machine.",
+  "wav": "stories\\002_big_machine\\audio\\p11_l2.wav",
+  "clone": true
+ },
+ {
+  "page": 12,
+  "line": 1,
+  "speaker": "narrator",
+  "zh": "熊猫有大竹子，大竹子，大竹子！",
+  "en": "The panda has big bamboo, big bamboo, big bamboo!",
+  "wav": "stories\\002_big_machine\\audio\\p12_l1.wav",
+  "clone": true
+ },
+ {
+  "page": 12,
+  "line": 2,
+  "speaker": "narrator",
+  "zh": "机器吃，吃，吃……",
+  "en": "The machine eats, eats, eats…",
+  "wav": "stories\\002_big_machine\\audio\\p12_l2.wav",
+  "clone": true
+ },
+ {
+  "page": 13,
+  "line": 1,
+  "speaker": "narrator",
+  "zh": "机器……大，大，大！",
+  "en": "The machine… big, bigger, BIGGER!",
+  "wav": "stories\\002_big_machine\\audio\\p13_l1.wav",
+  "clone": true
+ },
+ {
+  "page": 13,
+  "line": 2,
+  "speaker": "narrator",
+  "zh": "不好！不好！",
+  "en": "Uh-oh! Uh-oh! (不好 = not good)",
+  "wav": "stories\\002_big_machine\\audio\\p13_l2.wav",
+  "clone": true
+ },
+ {
+  "page": 14,
+  "line": 1,
+  "speaker": "narrator",
+  "zh": "小竹子！小竹子！小竹子！",
+  "en": "Small bamboo! Small bamboo! Small bamboo!",
+  "wav": "stories\\002_big_machine\\audio\\p14_l1.wav",
+  "clone": true
+ },
+ {
+  "page": 15,
+  "line": 1,
+  "speaker": "narrator",
+  "zh": "机器不好。",
+  "en": "The machine is not good (any more).",
+  "wav": "stories\\002_big_machine\\audio\\p15_l1.wav",
+  "clone": true
+ },
+ {
+  "page": 15,
+  "line": 2,
+  "speaker": "narrator",
+  "zh": "熊猫有小竹子，有小竹子，有小竹子！",
+  "en": "The panda has small bamboo, small bamboo, small bamboo!",
+  "wav": "stories\\002_big_machine\\audio\\p15_l2.wav",
+  "clone": true
+ },
+ {
+  "page": 16,
+  "line": 1,
+  "speaker": "narrator",
+  "zh": "熊猫吃小竹子。",
+  "en": "The panda eats the small bamboo.",
+  "wav": "stories\\002_big_machine\\audio\\p16_l1.wav",
+  "clone": true
+ },
+ {
+  "page": 16,
+  "line": 2,
+  "speaker": "narrator",
+  "zh": "好吃！好吃！",
+  "en": "Tasty! Tasty!",
+  "wav": "stories\\002_big_machine\\audio\\p16_l2.wav",
+  "clone": true
+ }
+]

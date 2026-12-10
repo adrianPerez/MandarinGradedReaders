@@ -1,0 +1,210 @@
+[
+ {
+  "page": 1,
+  "line": 1,
+  "speaker": "narrator",
+  "it": "Ecco il gatto.",
+  "en": "Here's the cat.",
+  "wav": "stories\\001_il_gatto\\audio\\p1_l1.wav"
+ },
+ {
+  "page": 1,
+  "line": 2,
+  "speaker": "narrator",
+  "it": "Il gatto.",
+  "en": "The cat.",
+  "wav": "stories\\001_il_gatto\\audio\\p1_l2.wav"
+ },
+ {
+  "page": 2,
+  "line": 1,
+  "speaker": "narrator",
+  "it": "Il gatto è piccolo.",
+  "en": "The cat is small.",
+  "wav": "stories\\001_il_gatto\\audio\\p2_l1.wav"
+ },
+ {
+  "page": 2,
+  "line": 2,
+  "speaker": "narrator",
+  "it": "Ecco il gatto piccolo.",
+  "en": "Here's the small cat.",
+  "wav": "stories\\001_il_gatto\\audio\\p2_l2.wav"
+ },
+ {
+  "page": 3,
+  "line": 1,
+  "speaker": "narrator",
+  "it": "Ecco il pesce.",
+  "en": "Here's the fish.",
+  "wav": "stories\\001_il_gatto\\audio\\p3_l1.wav"
+ },
+ {
+  "page": 3,
+  "line": 2,
+  "speaker": "narrator",
+  "it": "Il pesce.",
+  "en": "The fish.",
+  "wav": "stories\\001_il_gatto\\audio\\p3_l2.wav"
+ },
+ {
+  "page": 4,
+  "line": 1,
+  "speaker": "narrator",
+  "it": "Il pesce è grande.",
+  "en": "The fish is big.",
+  "wav": "stories\\001_il_gatto\\audio\\p4_l1.wav"
+ },
+ {
+  "page": 4,
+  "line": 2,
+  "speaker": "narrator",
+  "it": "Grande, grande!",
+  "en": "Big, big!",
+  "wav": "stories\\001_il_gatto\\audio\\p4_l2.wav"
+ },
+ {
+  "page": 5,
+  "line": 1,
+  "speaker": "narrator",
+  "it": "Il gatto mangia il pesce?",
+  "en": "Does the cat eat the fish?",
+  "wav": "stories\\001_il_gatto\\audio\\p5_l1.wav"
+ },
+ {
+  "page": 6,
+  "line": 1,
+  "speaker": "narrator",
+  "it": "No, no, no!",
+  "en": "No, no, no!",
+  "wav": "stories\\001_il_gatto\\audio\\p6_l1.wav"
+ },
+ {
+  "page": 6,
+  "line": 2,
+  "speaker": "narrator",
+  "it": "Il pesce è grande!",
+  "en": "The fish is big!",
+  "wav": "stories\\001_il_gatto\\audio\\p6_l2.wav"
+ },
+ {
+  "page": 7,
+  "line": 1,
+  "speaker": "narrator",
+  "it": "Il gatto è piccolo. Il pesce è grande.",
+  "en": "The cat is small. The fish is big.",
+  "wav": "stories\\001_il_gatto\\audio\\p7_l1.wav"
+ },
+ {
+  "page": 7,
+  "line": 2,
+  "speaker": "narrator",
+  "it": "No, no.",
+  "en": "No, no.",
+  "wav": "stories\\001_il_gatto\\audio\\p7_l2.wav"
+ },
+ {
+  "page": 8,
+  "line": 1,
+  "speaker": "narrator",
+  "it": "Ecco il pesce piccolo.",
+  "en": "Here's the small fish.",
+  "wav": "stories\\001_il_gatto\\audio\\p8_l1.wav"
+ },
+ {
+  "page": 8,
+  "line": 2,
+  "speaker": "narrator",
+  "it": "Il pesce è piccolo, piccolo.",
+  "en": "The fish is small, small.",
+  "wav": "stories\\001_il_gatto\\audio\\p8_l2.wav"
+ },
+ {
+  "page": 9,
+  "line": 1,
+  "speaker": "narrator",
+  "it": "Il gatto mangia il pesce piccolo.",
+  "en": "The cat eats the small fish.",
+  "wav": "stories\\001_il_gatto\\audio\\p9_l1.wav"
+ },
+ {
+  "page": 9,
+  "line": 2,
+  "speaker": "narrator",
+  "it": "Mangia, mangia, mangia!",
+  "en": "Eats, eats, eats!",
+  "wav": "stories\\001_il_gatto\\audio\\p9_l2.wav"
+ },
+ {
+  "page": 10,
+  "line": 1,
+  "speaker": "narrator",
+  "it": "Ecco il pesce piccolo. Ecco il pesce piccolo!",
+  "en": "Here's a small fish. Here's a small fish!",
+  "wav": "stories\\001_il_gatto\\audio\\p10_l1.wav"
+ },
+ {
+  "page": 10,
+  "line": 2,
+  "speaker": "narrator",
+  "it": "Il gatto mangia, mangia, mangia.",
+  "en": "The cat eats, eats, eats.",
+  "wav": "stories\\001_il_gatto\\audio\\p10_l2.wav"
+ },
+ {
+  "page": 11,
+  "line": 1,
+  "speaker": "narrator",
+  "it": "Il gatto è… grande, grande, grande!",
+  "en": "The cat… big, bigger, BIGGER!",
+  "wav": "stories\\001_il_gatto\\audio\\p11_l1.wav"
+ },
+ {
+  "page": 12,
+  "line": 1,
+  "speaker": "narrator",
+  "it": "Ecco il gatto grande!",
+  "en": "Here's the big cat!",
+  "wav": "stories\\001_il_gatto\\audio\\p12_l1.wav"
+ },
+ {
+  "page": 12,
+  "line": 2,
+  "speaker": "narrator",
+  "it": "Il gatto è grande!",
+  "en": "The cat is big!",
+  "wav": "stories\\001_il_gatto\\audio\\p12_l2.wav"
+ },
+ {
+  "page": 13,
+  "line": 1,
+  "speaker": "narrator",
+  "it": "Ecco il pesce grande.",
+  "en": "Here's the big fish.",
+  "wav": "stories\\001_il_gatto\\audio\\p13_l1.wav"
+ },
+ {
+  "page": 13,
+  "line": 2,
+  "speaker": "narrator",
+  "it": "Il gatto mangia il pesce grande?",
+  "en": "Does the cat eat the big fish?",
+  "wav": "stories\\001_il_gatto\\audio\\p13_l2.wav"
+ },
+ {
+  "page": 14,
+  "line": 1,
+  "speaker": "narrator",
+  "it": "No, no, no!",
+  "en": "No, no, no!",
+  "wav": "stories\\001_il_gatto\\audio\\p14_l1.wav"
+ },
+ {
+  "page": 14,
+  "line": 2,
+  "speaker": "narrator",
+  "it": "Ciao, gatto!",
+  "en": "Bye, cat!",
+  "wav": "stories\\001_il_gatto\\audio\\p14_l2.wav"
+ }
+]

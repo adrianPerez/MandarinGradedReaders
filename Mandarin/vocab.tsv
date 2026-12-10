@@ -1,0 +1,12 @@
+word	meaning	first_seen	encounters	status
+这	this	001	12	seen
+是	is	001	12	seen
+熊猫	panda	001	23	seen
+竹子	bamboo	001	38	seen
+吃	to eat	001	31	seen
+大	big	001	28	seen
+小	small	001	22	seen
+不	no / not	001	13	seen
+有	to have	002	12	new
+机器	machine	002	12	new
+好	good	002	11	new

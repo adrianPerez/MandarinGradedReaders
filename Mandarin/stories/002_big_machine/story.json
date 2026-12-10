@@ -1,0 +1,91 @@
+{
+  "id": "002",
+  "title": "大机器",
+  "title_en": "The Big Machine",
+  "blurb": "3 new words, one at a time: 有 (have), 机器 (machine), 好 (good). The panda only has BIG bamboo… so it gets a machine.",
+  "level": "Absolute beginner (8 known words from 001 + 3 new)",
+  "lang": "zh-CN",
+  "targets": [
+    {"word": "有", "pinyin": "yǒu", "en": "to have"},
+    {"word": "机器", "pinyin": "jīqì", "en": "machine"},
+    {"word": "好", "pinyin": "hǎo", "en": "good (好吃 = tasty; 不好！= uh-oh!)"}
+  ],
+  "patterns": [
+    {"pattern": "A 有 B", "examples": ["熊猫有竹子。", "熊猫有机器！"], "en": "A has B"},
+    {"pattern": "好 + verb", "examples": ["好吃！"], "en": "good to … (好吃 = good to eat, tasty)"},
+    {"pattern": "noun + adjective", "examples": ["竹子大，熊猫小。"], "en": "X is big, Y is small (no 是 before an adjective)"}
+  ],
+  "speakers": {
+    "narrator": {"name": "Narrator", "instruct": "A warm, friendly female storyteller reading a picture book to a small child in standard Mandarin, speaking very slowly and very clearly, with a short pause after every phrase, gentle and playful, studio clarity."}
+  },
+  "pinyin_phrases": {"竹子": "zhú zi", "机器": "jī qì"},
+  "pages": [
+    {"anim": "zoomin", "lines": [
+      {"s": "narrator", "zh": "这是熊猫。", "en": "This is a panda."},
+      {"s": "narrator", "zh": "熊猫有竹子。", "en": "The panda has bamboo."}
+    ]},
+    {"anim": "panright", "lines": [
+      {"s": "narrator", "zh": "熊猫有大竹子。", "en": "The panda has big bamboo."},
+      {"s": "narrator", "zh": "有大竹子，有大竹子，有大竹子。", "en": "Has big bamboo, big bamboo, big bamboo."}
+    ]},
+    {"anim": "breathe", "lines": [
+      {"s": "narrator", "zh": "小竹子？", "en": "Small bamboo?"},
+      {"s": "narrator", "zh": "不，不。熊猫有大竹子。", "en": "No, no. The panda has big bamboo."}
+    ]},
+    {"anim": "shake", "lines": [
+      {"s": "narrator", "zh": "熊猫吃大竹子？不，不，不。", "en": "Does the panda eat the big bamboo? No, no, no."},
+      {"s": "narrator", "zh": "竹子大，熊猫小。", "en": "The bamboo is big, the panda is small."}
+    ]},
+    {"anim": "zoomin", "lines": [
+      {"s": "narrator", "zh": "这是机器。", "en": "This is a machine."},
+      {"s": "narrator", "zh": "机器。机器！", "en": "Machine. Machine!"}
+    ]},
+    {"anim": "panright", "lines": [
+      {"s": "narrator", "zh": "这是大机器。", "en": "This is a big machine."},
+      {"s": "narrator", "zh": "熊猫有机器！", "en": "The panda has a machine!"}
+    ]},
+    {"anim": "rumble", "lines": [
+      {"s": "narrator", "zh": "机器吃大竹子。", "en": "The machine eats the big bamboo."},
+      {"s": "narrator", "zh": "吃，吃，吃！", "en": "Eat, eat, eat!"}
+    ]},
+    {"anim": "bounce", "lines": [
+      {"s": "narrator", "zh": "大竹子……机器……小竹子！", "en": "Big bamboo… machine… small bamboo!"},
+      {"s": "narrator", "zh": "这是小竹子！", "en": "This is small bamboo!"}
+    ]},
+    {"anim": "zoomin", "lines": [
+      {"s": "narrator", "zh": "熊猫吃小竹子。", "en": "The panda eats the small bamboo."},
+      {"s": "narrator", "zh": "好！好！", "en": "Good! Good!"}
+    ]},
+    {"anim": "bounce", "lines": [
+      {"s": "narrator", "zh": "好吃！小竹子好吃！", "en": "Tasty! Small bamboo is tasty! (好吃 = good to eat)"}
+    ]},
+    {"anim": "breathe", "lines": [
+      {"s": "narrator", "zh": "这是好机器！", "en": "This is a good machine!"},
+      {"s": "narrator", "zh": "熊猫有好机器。", "en": "The panda has a good machine."}
+    ]},
+    {"anim": "panright", "lines": [
+      {"s": "narrator", "zh": "熊猫有大竹子，大竹子，大竹子！", "en": "The panda has big bamboo, big bamboo, big bamboo!"},
+      {"s": "narrator", "zh": "机器吃，吃，吃……", "en": "The machine eats, eats, eats…"}
+    ]},
+    {"anim": "shake", "lines": [
+      {"s": "narrator", "zh": "机器……大，大，大！", "en": "The machine… big, bigger, BIGGER!"},
+      {"s": "narrator", "zh": "不好！不好！", "en": "Uh-oh! Uh-oh! (不好 = not good)"}
+    ]},
+    {"anim": "rumble", "lines": [
+      {"s": "narrator", "zh": "小竹子！小竹子！小竹子！", "en": "Small bamboo! Small bamboo! Small bamboo!"}
+    ]},
+    {"anim": "breathe", "lines": [
+      {"s": "narrator", "zh": "机器不好。", "en": "The machine is not good (any more)."},
+      {"s": "narrator", "zh": "熊猫有小竹子，有小竹子，有小竹子！", "en": "The panda has small bamboo, small bamboo, small bamboo!"}
+    ]},
+    {"anim": "bounce", "lines": [
+      {"s": "narrator", "zh": "熊猫吃小竹子。", "en": "The panda eats the small bamboo."},
+      {"s": "narrator", "zh": "好吃！好吃！", "en": "Tasty! Tasty!"}
+    ]}
+  ],
+  "questions": [
+    {"zh": "熊猫有什么？", "en": "What does the panda have at the start? (什么 = what)"},
+    {"zh": "机器吃什么？", "en": "What does the machine eat?"},
+    {"zh": "机器好吗？", "en": "At the end, is the machine good? (吗 = yes/no question)"}
+  ]
+}

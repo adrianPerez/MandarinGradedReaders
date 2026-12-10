@@ -1,4 +1,0 @@
-file 'D:/LanguageLearning/Mandarin/stories/001_big_panda/video/sil_pad.wav'
-file 'D:/LanguageLearning/Mandarin/stories/001_big_panda/audio/p9_l1.wav'
-file 'D:/LanguageLearning/Mandarin/stories/001_big_panda/video/sil_gap.wav'
-file 'D:/LanguageLearning/Mandarin/stories/001_big_panda/video/sil_pad.wav'

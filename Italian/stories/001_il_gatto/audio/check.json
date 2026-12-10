@@ -1,0 +1,184 @@
+[
+ {
+  "line": "p1l1",
+  "want": "Ecco il gatto.",
+  "heard": "Ecco il gatto.",
+  "match": 1.0,
+  "ok": true
+ },
+ {
+  "line": "p1l2",
+  "want": "Il gatto.",
+  "heard": "Il gatto.",
+  "match": 1.0,
+  "ok": true
+ },
+ {
+  "line": "p2l1",
+  "want": "Il gatto è piccolo.",
+  "heard": "Il gatto è piccolo.",
+  "match": 1.0,
+  "ok": true
+ },
+ {
+  "line": "p2l2",
+  "want": "Ecco il gatto piccolo.",
+  "heard": "Ecco il gatto piccolo.",
+  "match": 1.0,
+  "ok": true
+ },
+ {
+  "line": "p3l1",
+  "want": "Ecco il pesce.",
+  "heard": "Ecco il pesce.",
+  "match": 1.0,
+  "ok": true
+ },
+ {
+  "line": "p3l2",
+  "want": "Il pesce.",
+  "heard": "Il pesce!",
+  "match": 1.0,
+  "ok": true
+ },
+ {
+  "line": "p4l1",
+  "want": "Il pesce è grande.",
+  "heard": "Il pesce è grande.",
+  "match": 1.0,
+  "ok": true
+ },
+ {
+  "line": "p4l2",
+  "want": "Grande, grande!",
+  "heard": "Grande, grande.",
+  "match": 1.0,
+  "ok": true
+ },
+ {
+  "line": "p5l1",
+  "want": "Il gatto mangia il pesce?",
+  "heard": "Il gatto mangia il pesce?",
+  "match": 1.0,
+  "ok": true
+ },
+ {
+  "line": "p6l1",
+  "want": "No, no, no!",
+  "heard": "No no no.",
+  "match": 1.0,
+  "ok": true
+ },
+ {
+  "line": "p6l2",
+  "want": "Il pesce è grande!",
+  "heard": "Il pesce è grande.",
+  "match": 1.0,
+  "ok": true
+ },
+ {
+  "line": "p7l1",
+  "want": "Il gatto è piccolo. Il pesce è grande.",
+  "heard": "Il gatto è piccolo. Il pesce è grande.",
+  "match": 1.0,
+  "ok": true
+ },
+ {
+  "line": "p7l2",
+  "want": "No, no.",
+  "heard": "No, no.",
+  "match": 1.0,
+  "ok": true
+ },
+ {
+  "line": "p8l1",
+  "want": "Ecco il pesce piccolo.",
+  "heard": "Ecco il pesce piccolo.",
+  "match": 1.0,
+  "ok": true
+ },
+ {
+  "line": "p8l2",
+  "want": "Il pesce è piccolo, piccolo.",
+  "heard": "Il pesce è piccolo. Piccolo.",
+  "match": 1.0,
+  "ok": true
+ },
+ {
+  "line": "p9l1",
+  "want": "Il gatto mangia il pesce piccolo.",
+  "heard": "Il gatto mangia il pesce piccolo.",
+  "match": 1.0,
+  "ok": true
+ },
+ {
+  "line": "p9l2",
+  "want": "Mangia, mangia, mangia!",
+  "heard": "Mangia, mangia, mangia!",
+  "match": 1.0,
+  "ok": true
+ },
+ {
+  "line": "p10l1",
+  "want": "Ecco il pesce piccolo. Ecco il pesce piccolo!",
+  "heard": "Ecco il pesce piccolo. Ecco il pesce piccolo.",
+  "match": 1.0,
+  "ok": true
+ },
+ {
+  "line": "p10l2",
+  "want": "Il gatto mangia, mangia, mangia.",
+  "heard": "Il gatto mangia, mangia, mangia.",
+  "match": 1.0,
+  "ok": true
+ },
+ {
+  "line": "p11l1",
+  "want": "Il gatto è… grande, grande, grande!",
+  "heard": "Il gatto è grande, grande, grande!",
+  "match": 1.0,
+  "ok": true
+ },
+ {
+  "line": "p12l1",
+  "want": "Ecco il gatto grande!",
+  "heard": "Ecco il gatto grande!",
+  "match": 1.0,
+  "ok": true
+ },
+ {
+  "line": "p12l2",
+  "want": "Il gatto è grande!",
+  "heard": "Il gatto è grande.",
+  "match": 1.0,
+  "ok": true
+ },
+ {
+  "line": "p13l1",
+  "want": "Ecco il pesce grande.",
+  "heard": "Ecco il pesce grande.",
+  "match": 1.0,
+  "ok": true
+ },
+ {
+  "line": "p13l2",
+  "want": "Il gatto mangia il pesce grande?",
+  "heard": "Il gatto mangia il pesce grande?",
+  "match": 1.0,
+  "ok": true
+ },
+ {
+  "line": "p14l1",
+  "want": "No, no, no!",
+  "heard": "No no no.",
+  "match": 1.0,
+  "ok": true
+ },
+ {
+  "line": "p14l2",
+  "want": "Ciao, gatto!",
+  "heard": "Ciao gatto!",
+  "match": 1.0,
+  "ok": true
+ }
+]

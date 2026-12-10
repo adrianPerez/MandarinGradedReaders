@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<title>胖胖想飞 — Mandarin A1 reader</title>
+<style>
+  :root{
+    --cream:#F8F5EE; --charcoal:#1A1917; --ink:#26241F; --muted:#6B665C;
+    --accent:#C2503A; --accent2:#2F6B4F; --gold:#E5A93C;
+    --line:#E2DCCF; --card:#FFFDF8;
+    --font:"Atkinson Hyperlegible","Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    --han:var(--font);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--cream);color:var(--charcoal);font-family:var(--font);font-size:18px;line-height:1.5}
+  /* Fit-to-window: the whole reader is one 100dvh column; the picture takes whatever height is left. */
+  html,body{height:100%;overflow:hidden}
+  button{font-family:var(--font);cursor:pointer}
+  .app{max-width:min(1000px,100%);height:100vh;height:100dvh;margin:0 auto;padding:12px 18px 14px;display:flex;flex-direction:column}
+  .topbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between;margin-bottom:10px;flex:0 0 auto}
+  #view{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+  #view>.card{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+  #view>.card>.panel{overflow:auto}
+  .brand{font-weight:700;letter-spacing:.02em}
+  .brand small{font-weight:400;color:var(--muted);margin-left:8px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:5px 12px;font-size:.9rem;color:var(--ink)}
+  .chip[aria-pressed="true"]{background:var(--charcoal);color:var(--cream);border-color:var(--charcoal)}
+  .card{background:var(--card);border:1.5px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(26,25,23,.06)}
+  .stage{position:relative;flex:1 1 auto;min-height:120px;background:linear-gradient(160deg,#EFE7D6,#DDD2BC);overflow:hidden}
+  .stage .art img{object-fit:contain!important}
+  .stage .art{position:absolute;inset:0;container-type:size;display:grid;place-items:center}
+  /* Size the SVG box to exactly 4:3 inside the stage, so art drawn past the viewBox edge is clipped. */
+  .stage .art svg{width:min(100cqw,133.333cqh);height:min(100cqh,75cqw);display:block;transform-origin:50% 60%;overflow:hidden}
+  .stage .art img{width:100%;height:100%;object-fit:cover;display:block}
+  .stage .ph{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:.9rem;text-align:center;padding:20px}
+  .stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 20%,transparent 55%,rgba(40,30,10,.18))}
+  .pageno{position:absolute;right:12px;bottom:10px;background:rgba(26,25,23,.72);color:#fff;border-radius:999px;padding:3px 11px;font-size:.85rem;letter-spacing:.04em}
+  .bamboo{position:absolute;left:0;bottom:0;width:100%;height:14px;background:repeating-linear-gradient(90deg,#2F6B4F 0 26px,#25563F 26px 30px);opacity:.0}
+  .text{padding:10px 22px 2px;flex:0 1 auto;overflow:auto;max-height:45%}
+  .line{display:flex;gap:12px;align-items:flex-start;padding:4px 10px;border-radius:14px;cursor:pointer;transition:background .2s}
+  .line:hover{background:#F2ECE0}
+  .line.active{background:#FBEBD9;box-shadow:inset 3px 0 0 var(--accent)}
+  .line .who{flex:0 0 auto;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--accent2);border-radius:6px;padding:3px 7px;margin-top:10px}
+  .line[data-sp="pangpang"] .who{background:#3B3A36}
+  .line[data-sp="yuanyuan"] .who{background:var(--accent)}
+  .line[data-sp="fangfang"] .who{background:#4A6E8A}
+  .line[data-sp="narrator"] .who{display:none}
+  .body{flex:1 1 auto}
+  .zh{font-family:var(--font);font-size:clamp(1.3rem,4.2vh,2.2rem);line-height:1.9;letter-spacing:.01em}
+  .en{color:var(--muted);font-size:.95rem;margin-top:2px;display:none}
+  body.show-en .en{display:block}
+  ruby{ruby-position:over}
+  rt{font-family:var(--font);font-size:.42em;color:#8A6A2E;letter-spacing:.02em;font-weight:600}
+  /* Pinyin off = hidden but space kept, so hovering (or tapping) a word reveals it without the line jumping. */
+  body.hide-py rt{visibility:hidden}
+  body.hide-py ruby:hover rt, body.hide-py ruby.peek rt{visibility:visible}
+  ruby{border-radius:6px;transition:background .15s}
+  ruby:hover, ruby.peek{background:rgba(229,169,60,.28)}
+  .punct{font-family:var(--font);white-space:pre-wrap}
+  .controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:6px 22px 10px;flex:0 0 auto}
+  .btn{border:1.5px solid var(--charcoal);background:var(--charcoal);color:var(--cream);border-radius:12px;padding:10px 18px;font-size:1rem;font-weight:600}
+  .btn.ghost{background:transparent;color:var(--charcoal)}
+  .btn:disabled{opacity:.35;cursor:default}
+  .btn.play{background:var(--accent);border-color:var(--accent);color:#fff}
+  .spacer{flex:1}
+  @media (max-width:480px){
+    .app{padding:8px 8px 10px}
+    .text{padding:8px 10px 2px}
+    .controls{padding:6px 10px 8px;gap:6px}
+    .btn{padding:9px 12px}
+    .progress{padding:0 10px 10px}
+  }
+  .progress{display:flex;gap:6px;padding:0 22px 12px;flex:0 0 auto}
+  .dot{height:6px;border-radius:99px;background:var(--line);flex:1;transition:background .3s}
+  .dot.done{background:var(--accent2)}
+  .dot.now{background:var(--accent)}
+  /* cover + end */
+  .panel{padding:34px 30px}
+  .panel h1{font-family:var(--han);font-size:2.6rem;margin:0 0 4px;letter-spacing:.03em}
+  .panel h1 span{display:block;font-family:var(--font);font-size:1.15rem;color:var(--muted);font-weight:400;letter-spacing:0;margin-top:6px}
+  .meta{color:var(--muted);font-size:.95rem;margin:14px 0 24px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:14px 0 24px}
+  .t{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:#FFFDF8}
+  .t .w{font-family:var(--han);font-size:1.5rem}
+  .t .p{color:#8A6A2E;font-weight:600;font-size:.95rem}
+  .t .e{color:var(--muted);font-size:.9rem}
+  .pat{font-size:.95rem;margin:6px 0;color:var(--ink)}
+  .pat code{font-family:var(--han);background:#F2ECE0;border-radius:6px;padding:1px 6px}
+  .q{margin:8px 0;font-family:var(--han);font-size:1.25rem}
+  .q small{display:block;font-family:var(--font);font-size:.85rem;color:var(--muted)}
+  .rocket{position:absolute;left:-20%;top:50%;width:12%;height:auto;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25));opacity:0}
+  .anim-breathe .art svg,.anim-breathe .art img{animation:bre 5s ease-in-out infinite}
+  .anim-shake .art svg,.anim-shake .art img{animation:sha 3s ease-in-out infinite}
+  .anim-panup .art svg,.anim-panup .art img{animation:pu 7s ease-in-out infinite alternate}
+  .anim-panright .art svg,.anim-panright .art img{animation:pr 8s ease-in-out infinite alternate}
+  .anim-zoomin .art svg,.anim-zoomin .art img{animation:zi 9s ease-in-out infinite alternate}
+  .anim-zoomout .art svg,.anim-zoomout .art img{animation:zo 9s ease-in-out infinite alternate}
+  .anim-bounce .art svg,.anim-bounce .art img{animation:bo 2.6s ease-in-out infinite}
+  .anim-rumble .art svg,.anim-rumble .art img{animation:ru .45s linear infinite}
+  .anim-launch .art svg,.anim-launch .art img{animation:la .7s ease-in-out infinite}
+  @keyframes bre{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+  @keyframes sha{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+  @keyframes pu{from{transform:scale(1.08) translateY(4%)}to{transform:scale(1.08) translateY(-6%)}}
+  @keyframes pr{from{transform:scale(1.06) translateX(4%)}to{transform:scale(1.06) translateX(-4%)}}
+  @keyframes zi{from{transform:scale(1)}to{transform:scale(1.1)}}
+  @keyframes zo{from{transform:scale(1.1)}to{transform:scale(1)}}
+  @keyframes bo{0%,100%{transform:translateY(0)}30%{transform:translateY(-3%)}60%{transform:translateY(1%)}}
+  @keyframes ru{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(3px,-2px) rotate(.3deg)}50%{transform:translate(-2px,2px) rotate(-.3deg)}75%{transform:translate(2px,1px) rotate(.2deg)}}
+  @keyframes la{0%,100%{transform:scale(1) translate(0,0)}30%{transform:scale(1.02) translate(-3px,2px)}60%{transform:scale(1.01) translate(3px,-2px)}}
+  @media (prefers-reduced-motion: reduce){.art svg,.art img{animation:none!important}}
+  @media (max-width:560px){.zh{font-size:1.65rem;line-height:2.3rem}.panel h1{font-size:2rem}.app{padding:12px 12px 30px}}
+  /* Lesson list: fixed side column on wide screens, a drawer behind the "Lessons" chip on narrow ones. */
+  .shell{display:flex;height:100vh;height:100dvh}
+  .shell>.app{flex:1 1 auto;min-width:0}
+  .lessons{flex:0 0 260px;height:100%;overflow:auto;background:#F1ECE1;border-right:1.5px solid var(--line);padding:16px 12px}
+  .lessons h2{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:2px 8px 10px;font-weight:700}
+  .lesson{display:flex;gap:10px;align-items:flex-start;text-decoration:none;color:var(--charcoal);border-radius:14px;padding:10px 10px;margin-bottom:4px;border:1.5px solid transparent}
+  .lesson:hover{background:#FFFDF8;border-color:var(--line)}
+  .lesson[aria-current="page"]{background:var(--card);border-color:var(--line);box-shadow:inset 4px 0 0 var(--accent)}
+  .lesson .n{flex:0 0 auto;font-size:.78rem;font-weight:700;color:var(--muted);background:#E4DDCE;border-radius:8px;padding:3px 7px;margin-top:4px;font-variant-numeric:tabular-nums}
+  .lesson[aria-current="page"] .n{background:var(--accent);color:#fff}
+  .lesson .lt{font-family:var(--han);font-size:1.3rem;line-height:1.3}
+  .lesson .le{font-size:.9rem;color:var(--ink)}
+  .lesson .lw{font-family:var(--han);font-size:.85rem;color:#6B5424;margin-top:2px}
+  .lesson .done{color:var(--accent2);font-weight:700;margin-left:4px}
+  .lessons .home{display:block;margin:0 8px 14px;color:var(--ink);font-size:.9rem;text-decoration:none}
+  .lessons .home:hover{text-decoration:underline}
+  #c-lessons{display:none}
+  .scrim{display:none}
+  @media (max-width:900px){
+    #c-lessons{display:inline-block}
+    .lessons{position:fixed;z-index:20;left:0;top:0;bottom:0;width:min(300px,86vw);transform:translateX(-105%);transition:transform .25s ease;box-shadow:8px 0 30px rgba(26,25,23,.18)}
+    body.lessons-open .lessons{transform:none}
+    body.lessons-open .scrim{display:block;position:fixed;inset:0;z-index:19;background:rgba(26,25,23,.35)}
+  }
+</style>
+<!-- Shared lesson list, rewritten by build_reader.py on every build; the list baked into this file is the fallback. -->
+<script src="../lessons.js"></script>
+</head>
+<body>
+<div class="shell">
+<nav class="lessons" id="lessons" aria-label="Lessons"></nav>
+<div class="scrim" id="scrim"></div>
+<div class="app">
+  <div class="topbar">
+    <div class="brand" id="brand"></div>
+    <div class="chips">
+      <button class="chip" id="c-lessons" aria-expanded="false">☰ Lessons</button>
+      <button class="chip" id="c-en" aria-pressed="false">English</button>
+      <button class="chip" id="c-py" aria-pressed="false" title="Show how to say every word (hover or tap a word to peek)">Say it</button>
+      <button class="chip" id="c-slow" aria-pressed="false">Slow</button>
+      <button class="chip" id="c-auto" aria-pressed="true">Auto-play</button>
+    </div>
+  </div>
+  <div id="view"></div>
+</div>
+</div>
+<script>
+const DATA = __DATA__;
+const SPEAKER = DATA.speakers;
+const view = document.getElementById('view');
+let pi = -1, li = 0, audio = null, playing = false, auto = true, slow = false, mode = 'cover';
+
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const state = {en:false, py:false};
+
+function applyChips(){
+  document.body.classList.toggle('show-en', state.en);
+  document.body.classList.toggle('hide-py', !state.py);
+  document.getElementById('c-en').setAttribute('aria-pressed', state.en);
+  document.getElementById('c-py').setAttribute('aria-pressed', state.py);
+  document.getElementById('c-slow').setAttribute('aria-pressed', slow);
+  document.getElementById('c-auto').setAttribute('aria-pressed', auto);
+}
+
+function stopAudio(){
+  if (audio){ audio.pause(); audio.onended=null; audio=null; }
+  playing = false;
+}
+
+function render(){
+  stopAudio();
+  if (mode==='cover') return renderCover();
+  if (mode==='end') return renderEnd();
+  renderPage();
+}
+
+function renderCover(){
+  view.innerHTML = `<div class="card"><div class="panel">
+    <h1>${DATA.title}<span>${esc(DATA.title_en)}</span></h1>
+    <div class="meta">${DATA.level} · ${DATA.pages.length} pages · ${DATA.pages.reduce((n,p)=>n+p.lines.length,0)} short sentences · ${Object.keys(SPEAKER).length} voices</div>
+    <p style="max-width:60ch;color:var(--ink)">${esc(DATA.blurb||'')} Read for the story — tap any sentence to hear it. Don't look anything up unless you're lost.</p>
+    <h3 style="margin:22px 0 8px">New words (${DATA.targets.length})</h3>
+    <div class="grid">${DATA.targets.map(t=>`<div class="t"><div class="w">${t.w}</div><div class="p">${t.py}</div><div class="e">${t.en}</div></div>`).join('')}</div>
+    <h3 style="margin:0 0 8px">Patterns you'll meet</h3>
+    ${DATA.patterns.map(p=>`<div class="pat"><b>${p.pattern}</b> — ${p.en}<br>${p.examples.map(e=>`<code>${e}</code>`).join(' ')}</div>`).join('')}
+    <div style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap">
+      <button class="btn play" id="start">Read the story →</button>
+      <button class="btn ghost" id="words">Word list</button>
+    </div>
+  </div></div>`;
+  document.getElementById('start').onclick = ()=>{ mode='page'; pi=0; li=0; render(); if(auto) playLine(); };
+  document.getElementById('words').onclick = ()=>{ mode='end'; render(); };
+}
+
+function renderPage(){
+  const pg = DATA.pages[pi];
+  view.innerHTML = `<div class="card">
+    <div class="stage anim-${pg.anim}">
+      <div class="art">${pg.img? (pg.img.trim().startsWith('<svg') ? pg.img : `<img src="${pg.img}" alt="">`) : `<div class="ph">(illustration page ${pi+1})</div>`}</div>
+      <div class="pageno">${pi+1} / ${DATA.pages.length}</div>
+    </div>
+    <div class="text">
+      ${pg.lines.map((l,i)=>`<div class="line${i===li?' active':''}" data-i="${i}" data-sp="${l.sp}">
+        <span class="who">${SPEAKER[l.sp].split(' ')[0]}</span>
+        <div class="body"><div class="zh">${l.zh}</div><div class="en">${esc(l.en)}</div></div>
+      </div>`).join('')}
+    </div>
+    <div class="controls">
+      <button class="btn play" id="play">▶ Play</button>
+      <button class="btn ghost" id="again">↻ Repeat</button>
+      <div class="spacer"></div>
+      <button class="btn ghost" id="prev" ${pi===0?'disabled':''}>←</button>
+      <button class="btn" id="next">Next →</button>
+    </div>
+    <div class="progress">${DATA.pages.map((_,i)=>`<div class="dot ${i<pi?'done':i===pi?'now':''}"></div>`).join('')}</div>
+  </div>`;
+  view.querySelectorAll('.line').forEach(el=>{
+    el.onclick = ()=>{ li = +el.dataset.i; markActive(); playLine(); };
+  });
+  // Touch screens have no hover: tapping a word peeks its pinyin for 2.5 s (the tap also plays the line).
+  view.querySelectorAll('ruby').forEach(r=>{
+    r.addEventListener('pointerdown', e=>{ if (e.pointerType==='mouse') return;
+      r.classList.add('peek'); clearTimeout(r._t); r._t=setTimeout(()=>r.classList.remove('peek'),2500); });
+  });
+  document.getElementById('play').onclick = ()=> playing? stopAll() : playLine();
+  document.getElementById('again').onclick = ()=> playLine();
+  document.getElementById('prev').onclick = ()=> go(-1);
+  document.getElementById('next').onclick = ()=> go(1);
+}
+
+function markActive(){
+  view.querySelectorAll('.line').forEach((el,i)=>el.classList.toggle('active', i===li));
+  view.querySelectorAll('.line')[li]?.scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+
+function stopAll(){ stopAudio(); const b=document.getElementById('play'); if(b) b.textContent='▶ Play'; }
+
+function playLine(){
+  const line = DATA.pages[pi].lines[li];
+  if (!line.audio){ nextLine(); return; }
+  stopAudio();
+  audio = new Audio(line.audio);
+  audio.playbackRate = slow? .8 : 1;
+  playing = true;
+  const b = document.getElementById('play'); if(b) b.textContent='⏸ Pause';
+  audio.onended = ()=>{ if(auto) nextLine(); else stopAll(); };
+  audio.play().catch(()=>stopAll());
+  markActive();
+}
+
+function nextLine(){
+  if (li < DATA.pages[pi].lines.length-1){ li++; markActive(); playLine(); }
+  else if (pi < DATA.pages.length-1){ pi++; li=0; render(); playLine(); }
+  else { stopAll(); mode='end'; markDone(); render(); }
+}
+
+function go(d){
+  const tp = pi + d;
+  if (tp < 0) return;
+  if (tp >= DATA.pages.length){ mode='end'; markDone(); render(); return; }
+  pi = tp; li = 0; render(); if(auto) playLine();
+}
+
+// ---- lesson list ----
+const LESSONS = (window.LESSONS && window.LESSONS.length) ? window.LESSONS : (DATA.lessons || []);
+const doneKey = 'mit-done';
+const doneSet = () => { try { return new Set(JSON.parse(localStorage.getItem(doneKey) || '[]')); } catch(e){ return new Set(); } };
+function markDone(){
+  try { const s = doneSet(); s.add(DATA.id); localStorage.setItem(doneKey, JSON.stringify([...s])); } catch(e){}
+  renderLessons();
+}
+function renderLessons(){
+  const done = doneSet();
+  document.getElementById('lessons').innerHTML = `<a class="home" href="../../../index.html">← All languages</a><h2>Lessons</h2>` + LESSONS.map(l=>`
+    <a class="lesson" href="../${l.dir}/reader.html" ${l.id===DATA.id?'aria-current="page"':''}>
+      <span class="n">${l.id}</span>
+      <span><div class="lt">${l.title}${done.has(l.id)?'<span class="done" title="Read">✓</span>':''}</div>
+      <div class="le">${esc(l.title_en)}</div>
+      <div class="lw">${l.words.join(' ')}</div></span>
+    </a>`).join('');
+}
+function toggleLessons(open){
+  document.body.classList.toggle('lessons-open', open);
+  document.getElementById('c-lessons').setAttribute('aria-expanded', open);
+}
+document.getElementById('c-lessons').onclick = ()=> toggleLessons(!document.body.classList.contains('lessons-open'));
+document.getElementById('scrim').onclick = ()=> toggleLessons(false);
+renderLessons();
+
+function renderEnd(){
+  view.innerHTML = `<div class="card"><div class="panel">
+    <h1 style="font-size:2rem">完 <span>Finished — now check you followed it</span></h1>
+    <p style="color:var(--muted)">Answer in your head first. Hover or read the English if stuck.</p>
+    ${DATA.questions.map((q,i)=>`<div class="q">${i+1}. ${q.zh}<small>${q.en}</small></div>`).join('')}
+    <h3 style="margin:26px 0 8px">Target words</h3>
+    <div class="grid">${DATA.targets.map(t=>`<div class="t"><div class="w">${t.w}</div><div class="p">${t.py}</div><div class="e">${t.en}</div></div>`).join('')}</div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn" id="re">↺ Read again</button>
+    <button class="btn ghost" id="sc">Cover</button></div>
+  </div></div>`;
+  document.getElementById('re').onclick = ()=>{ mode='page'; pi=0; li=0; render(); };
+  document.getElementById('sc').onclick = ()=>{ mode='cover'; render(); };
+}
+
+document.getElementById('c-en').onclick = ()=>{ state.en=!state.en; applyChips(); };
+document.getElementById('c-py').onclick = ()=>{ state.py=!state.py; applyChips(); };
+document.getElementById('c-slow').onclick = ()=>{ slow=!slow; applyChips(); if(audio) audio.playbackRate = slow?.8:1; };
+document.getElementById('c-auto').onclick = ()=>{ auto=!auto; applyChips(); };
+document.addEventListener('keydown', e=>{
+  if (e.key==='Escape') toggleLessons(false);
+  if (mode!=='page') return;
+  if (e.key==='ArrowRight') go(1);
+  if (e.key==='ArrowLeft') go(-1);
+  if (e.key===' '){ e.preventDefault(); playing? stopAll() : playLine(); }
+});
+document.title = `${DATA.title} — ${DATA.title_en} · Italian reader`;
+document.getElementById('brand').innerHTML = `${DATA.title} <small>${esc(DATA.title_en)} · Italian A1</small>`;
+applyChips();
+render();
+const jump = (location.hash || '').match(/#p(\d+)/);
+if (jump){ mode='page'; pi=Math.min(+jump[1]-1, DATA.pages.length-1); li=0; render(); }
+</script>
+</body>
+</html>
